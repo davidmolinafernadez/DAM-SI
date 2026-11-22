@@ -6,7 +6,7 @@
 
 **Objetivo:** comprobar Docker con `hello-world`, gestionar el ciclo de vida de los contenedores, publicar una web y comprobar que sus datos permanecen al eliminar y recrear su contenedor. Distinguirás imagen, contenedor, volumen y máquina virtual.
 
-**Organización orientativa:** entorno y hello-world (20 min), web y ciclo de vida (25 min), personalización y copia (25 min), persistencia (30 min) y diagnóstico/revisión del informe (20 min). Las ampliaciones de Dockerfile y Compose tienen tiempo adicional y no son obligatorias.
+**Organización orientativa de la parte básica:** entorno y hello-world (20 min), web y ciclo de vida (25 min), personalización y copia (25 min), persistencia (30 min) y diagnóstico/revisión del informe (20 min). La ampliación de Dockerfile y Compose constituye un control práctico presencial, en una sesión distinta convocada por el profesor.
 
 ## Antes de empezar: descarga e importa la OVA
 
@@ -206,9 +206,23 @@ Entrega **un único `P7_Apellidos_Nombre.pdf` en la tarea de Aules**, con una su
 
 **Antes de entregar:** revisa que las capturas sean legibles, que cada una tenga explicación y que aparezcan el digest y los dos identificadores como texto. No incluyas contraseñas. Las imágenes deben ir dentro del PDF; no subas capturas sueltas, VM, imágenes de Docker ni volúmenes.
 
-## Ampliación A · Construye tu propia imagen con Dockerfile
+## Control práctico presencial · Ampliación de Dockerfile y Compose
 
-**Opcional y guiada, unos 35 minutos adicionales.** Hazla tras completar la parte básica, cuando lo indique el docente. Se documenta como anexo del mismo PDF; no constituye otra entrega ni es un requisito para aprobar P7. El docente adapta el tiempo de ampliación sin aumentar las dos horas obligatorias.
+En esta evaluación, la ampliación sustituye al examen teórico como **un único control práctico individual y presencial**. Las prácticas habituales se valoran mediante sus entregas y el trabajo observado en clase; no se añade otra práctica completa ni se realiza un control en cada práctica.
+
+**Convocatoria:** el profesor anunciará en Aules el día, la hora de inicio y la hora de finalización. Todo el control se realizará durante esa franja, en el aula y con el profesor presente. No puede sustituirse por una entrega realizada en casa ni por capturas de una ejecución anterior.
+
+**Duración orientativa:** 60 minutos de ejecución (35 para Dockerfile y 25 para Compose), más el tiempo que se indique en la convocatoria para la comprobación individual. Antes del control se habrán trabajado Dockerfile y Compose en clase. El profesor comunicará con antelación los materiales de consulta permitidos y la ponderación del control en la evaluación.
+
+**Preparación:** trae la VM de P7 operativa, las imágenes descargadas y el volumen `ud3_p7_webdatos` con la página personalizada. El profesor comprobará el entorno antes de iniciar el tiempo de trabajo. Si aparece una incidencia del equipo o de la VM, avisa en el momento para que pueda observarla y facilitar una solución o un equipo alternativo.
+
+**Desarrollo y comprobación individual:** realiza los apartados A y B siguientes durante la sesión. El profesor indicará al inicio el texto personal que debe aparecer en la página. Durante el control comprobará en tu equipo que sabes ejecutar y explicar lo realizado, y te pedirá una modificación breve o una comprobación de diagnóstico sobre puertos, imágenes, contenedores o volúmenes. Se valorará la autonomía observada y la comprensión del resultado, además del funcionamiento.
+
+**Evidencias y calificación:** incorpora las capturas y explicaciones del control como anexo al mismo `P7_Apellidos_Nombre.pdf`, identificando la fecha de la sesión. La entrega documenta el trabajo presencial y complementa la observación del profesor. La parte básica de P7 y el control tendrán calificaciones diferenciadas, con las rúbricas indicadas al final. Estas condiciones se comunicarán antes de la convocatoria y no se aplicarán retroactivamente a ampliaciones ya entregadas como opcionales.
+
+## Control · Apartado A · Construye tu propia imagen con Dockerfile
+
+**Primer apartado del control presencial, unos 35 minutos.** Utiliza el texto personal indicado por el profesor en lugar del texto de ejemplo. Guarda los archivos, comprueba el resultado y explica las decisiones que te solicite durante la sesión.
 
 ### A.1. Prepara los archivos
 
@@ -249,9 +263,9 @@ sudo docker stop ud3-p7-imagen
 sudo docker rm ud3-p7-imagen
 ```
 
-## Ampliación B · Describe la web con Compose
+## Control · Apartado B · Describe la web con Compose
 
-**Opcional y guiada, unos 25 minutos adicionales.** Requiere haber completado la parte básica, conservar el volumen `ud3_p7_webdatos` y disponer del plugin Compose preparado por el docente. Puede hacerse sin realizar la ampliación A. No requiere cuenta en Docker Hub ni publicar imágenes.
+**Segundo apartado del mismo control presencial, unos 25 minutos.** Requiere haber completado la parte básica, conservar el volumen `ud3_p7_webdatos` y disponer del plugin Compose preparado por el docente. Este apartado utiliza la imagen nginx y el volumen de la parte básica. No requiere cuenta en Docker Hub ni publicar imágenes.
 
 ### B.1. Crea y valida la configuración
 
@@ -312,9 +326,9 @@ El nuevo ID debe ser distinto y la página personalizada debe continuar al recar
 
 **Capturas P7-B1 y P7-B2:** configuración validada, servicio, identificadores antes y después, volumen conservado y web. Explica qué partes de `docker run` has trasladado a YAML. Al finalizar usa `sudo docker compose down` desde esta carpeta para retirar solo el proyecto de ampliación y conservar el volumen de P7.
 
-Las ampliaciones se añaden al mismo `P7_Apellidos_Nombre.pdf` con sus capturas y explicaciones. La rúbrica sobre 10 se aplica a la parte obligatoria; no se penaliza omitir estas ampliaciones. No realices limpiezas globales.
+Los dos apartados forman un único control y se documentan en el anexo del mismo `P7_Apellidos_Nombre.pdf`. No realices limpiezas globales.
 
-## Criterios de evaluación · Sobre 10
+## Criterios de evaluación de la parte básica de P7 · Sobre 10
 
 | Criterio | Puntos |
 | --- | ---: |
@@ -322,6 +336,17 @@ Las ampliaciones se añaden al mismo `P7_Apellidos_Nombre.pdf` con sus capturas 
 | Creación del servidor y personalización | 3 |
 | Persistencia comprobada con otro contenedor y diagnóstico | 3 |
 | Capturas explicadas, comparación de kernel y conclusión | 2 |
+
+## Criterios de evaluación del control presencial · Sobre 10
+
+| Criterio | Evidencia que se comprobará | Puntos |
+| --- | --- | ---: |
+| Imagen propia con Dockerfile | Archivos correctos, construcción y página con el texto solicitado; explicación de `FROM`, `COPY` y contexto de construcción. | 3 |
+| Despliegue con Compose y persistencia | Configuración validada, servicio accesible, comparación de identificadores y datos conservados tras recrearlo. | 3 |
+| Comprensión y diagnóstico individual | Explica el resultado y selecciona e interpreta una comprobación adecuada ante la modificación o incidencia planteada por el profesor. | 2 |
+| Autonomía y evidencias propias | Ejecuta y comprueba las tareas durante la sesión sin que otra persona las resuelva por él; aporta capturas legibles y explicaciones coherentes con lo observado. | 2 |
+
+Cada criterio se valora por el grado de cumplimiento de sus evidencias: completo y correctamente justificado, puntuación máxima; parcial o con errores, puntuación proporcional; no demostrado, cero en ese criterio. Un informe presentado sin realizar el control presencial no acredita estos criterios. La recuperación o una ausencia justificada se atenderán mediante una nueva convocatoria presencial comunicada por el profesor.
 
 Referencias: [ejecución de contenedores](https://docs.docker.com/engine/containers/run/) y [volúmenes de Docker](https://docs.docker.com/engine/storage/volumes/).
 

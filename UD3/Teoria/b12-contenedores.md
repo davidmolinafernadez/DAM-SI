@@ -155,7 +155,7 @@ Solo se detienen o eliminan los recursos identificados del ejercicio. Las órden
 
 Realiza [P7 · Contenedores: una web y sus datos persistentes](practicas/p7-contenedores.md). La parte obligatoria dura **dos horas** e incluye comprobación del motor, `hello-world`, ciclo de vida, web, comparación del kernel y persistencia. Entrega un único `P7_Apellidos_Nombre.pdf` con capturas explicadas y resultados reales.
 
-La ficha incluye ampliaciones guiadas de Dockerfile y Compose. Se realizan cuando el docente las propone, con tiempo adicional o sustituyendo trabajo equivalente; no añaden otra entrega ni son necesarias para superar la parte básica. Las preguntas de vídeos se comentan en clase. En UD3 se mantienen nueve entregas: A1, A10 y P1–P7.
+La ampliación de Dockerfile y Compose constituye un único control práctico individual y presencial que sustituye al examen teórico de esta evaluación. Se realizará con el profesor presente, en el día y la franja horaria anunciados en Aules, después de trabajar estos contenidos en clase. Las prácticas habituales se valoran mediante sus entregas y el trabajo observado; el control tiene una rúbrica diferenciada y se documenta como anexo del mismo PDF, sin añadir otra entrega. Consulta las condiciones en P7. Las preguntas de vídeos se comentan en clase. En UD3 se mantienen nueve entregas: A1, A10 y P1–P7.
 
 **Comprueba que puedes explicar:** por qué `hello-world` termina; qué diferencia `run` de `start`; qué sistema aporta el kernel; dónde se guardan los datos; y por qué una web puede fallar aunque la imagen exista.
 
