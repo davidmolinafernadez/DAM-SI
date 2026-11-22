@@ -111,7 +111,30 @@ Este ejemplo parte de nginx y añade una página del proyecto. `FROM` selecciona
 
 Desde la carpeta que contiene `Dockerfile` e `index.html`, `sudo docker build -t ud3-p7-web:v1 .` construye la imagen. El punto es el contexto de construcción; `build` no arranca el servidor. Para ejecutarlo hace falta crear un contenedor.
 
-`docker commit` puede capturar cambios de una instancia, pero no sustituye una receta documentada ni incluye los datos de los volúmenes montados. En la ampliación utilizamos Dockerfile. [Guía oficial](https://docs.docker.com/build/concepts/dockerfile/).
+`docker commit` puede capturar cambios de una instancia, pero no sustituye una receta documentada ni incluye los datos de los volúmenes montados. En el control utilizamos Dockerfile. [Guía oficial](https://docs.docker.com/build/concepts/dockerfile/).
+
+### 7.1. De los archivos a la web
+
+Crea una carpeta de trabajo vacía con `mkdir -p ~/ensayo-dockerfile` y entra en ella con `cd ~/ensayo-dockerfile`. Puedes crear los archivos con `nano index.html` y `nano Dockerfile`: guarda con **Ctrl + O**, confirma con **Intro** y sal con **Ctrl + X**. `index.html` puede contener un título HTML y un párrafo. El nombre `Dockerfile` respeta esa mayúscula y no lleva extensión. Ambos archivos deben estar en el contexto que pasarás a `build`.
+
+En los ejemplos de terminal de P7 también se utiliza `cat > archivo <<'EOF'`: escribe en el archivo las líneas siguientes hasta encontrar una línea que contenga únicamente `EOF`. Ese delimitador no forma parte del contenido del archivo. Puedes usar nano para crear el mismo contenido.
+
+Con los dos archivos preparados, la secuencia de ensayo es:
+
+```bash
+sudo docker build -t ensayo-web:v1 .
+sudo docker image ls ensayo-web
+sudo docker history ensayo-web:v1
+sudo docker run -d --name ensayo-web -p 127.0.0.1:8082:80 ensayo-web:v1
+```
+
+`-t` asigna la referencia `ensayo-web:v1` a la imagen: `ensayo-web` es su nombre y `v1` su etiqueta. `image ls` permite localizarla y `history` muestra su historial de construcción. Abre `http://127.0.0.1:8082` en Firefox de Ubuntu. La imagen se ha construido, pero solo hay servidor cuando se crea y arranca el contenedor.
+
+Si después modificas `index.html` en Ubuntu, la imagen ya construida y el contenedor existente mantienen su contenido anterior. Para distribuir la modificación debes volver a construir y crear otro contenedor a partir del nuevo resultado. Reiniciar el contenedor anterior no incorpora el archivo local modificado.
+
+En este ensayo no montes el volumen de P7 sobre `/usr/share/nginx/html`: el montaje ocultaría los archivos de ese directorio incorporados a la imagen y verías los del volumen. Al terminar, retira solo el contenedor del ensayo con `sudo docker stop ensayo-web` y `sudo docker rm ensayo-web`. No reutilices un nombre o puerto ocupado sin identificar antes qué recurso lo usa.
+
+Referencia: [contexto de construcción](https://docs.docker.com/build/concepts/context/).
 
 ## 8. Introducción a Compose y YAML
 
@@ -124,24 +147,69 @@ services:
     image: nginx:stable-alpine
     ports:
       - "127.0.0.1:8083:80"
+    volumes:
+      - datos:/usr/share/nginx/html
+volumes:
+  datos:
+    external: true
+    name: ud3_p7_webdatos
 ```
 
-En este ejemplo, `services` contiene el servicio `web`, `image` selecciona su imagen y `ports` configura la publicación. Si necesitas datos persistentes, puedes declarar un volumen y montarlo en el servicio. Para construir una imagen propia utilizarás `build` con su contexto.
+En este ejemplo, `services` contiene el servicio `web`, `image` selecciona su imagen y `ports` configura la publicación. Guarda el contenido como `compose.yaml` en una carpeta propia. Ejecuta las órdenes de Compose desde esa carpeta. Para construir una imagen propia utilizarás `build` con su contexto; aquí usamos una imagen ya preparada.
+
+El ejemplo reutiliza el volumen de P7. La clave `datos` es el nombre lógico dentro del archivo. En el servicio, `datos:/usr/share/nginx/html` indica dónde montarlo. En el bloque superior `volumes`, `external: true` indica que el volumen ya existe y se administra fuera del proyecto; `name: ud3_p7_webdatos` identifica su nombre real en Docker. Comprueba antes su presencia con `sudo docker volume inspect ud3_p7_webdatos`. Si falta, Compose mostrará un error: no estás solicitando que cree un volumen nuevo.
+
+| En `docker run` | En `compose.yaml` |
+| --- | --- |
+| `nginx:stable-alpine` | `image: nginx:stable-alpine` |
+| `-p 127.0.0.1:8083:80` | Lista `ports` del servicio |
+| `-v ud3_p7_webdatos:/usr/share/nginx/html` | Montaje `datos:/usr/share/nginx/html` y declaración del volumen externo |
+| Nombre asignado con `--name` | Compose genera el nombre del contenedor a partir del proyecto, servicio e instancia; se gestiona por el servicio `web`. |
+
+El `name` superior identifica el proyecto, no el volumen. El `name` dentro de `volumes.datos` identifica el volumen externo. Respeta los espacios del sangrado: el montaje pertenece al servicio y la declaración del volumen está al nivel superior.
 
 | Orden | Resultado |
 | --- | --- |
 | `sudo docker compose config` | Comprobar y mostrar la configuración interpretada |
 | `sudo docker compose up -d` | Crear o actualizar los servicios y arrancarlos en segundo plano |
 | `sudo docker compose ps` | Consultar los contenedores del proyecto |
+| `sudo docker compose ps -a` | Incluir los contenedores detenidos del proyecto |
+| `sudo docker compose ps -q web` | Obtener el identificador del contenedor en ejecución del servicio `web` |
 | `sudo docker compose logs` | Consultar sus registros |
 | `sudo docker compose stop` | Detener los contenedores conservándolos |
+| `sudo docker compose start` | Arrancar los contenedores existentes del proyecto |
 | `sudo docker compose down` | Detener y eliminar los contenedores y redes del proyecto por defecto |
 
-El campo superior `version:` está obsoleto; los ejemplos actuales lo omiten. `down` conserva por defecto los volúmenes con nombre; `down -v` solicita eliminar los declarados por el proyecto y cambia el resultado de persistencia.
+El campo superior `version:` está obsoleto; los ejemplos actuales lo omiten. `down` conserva por defecto los volúmenes con nombre; `down -v` solicita eliminar los volúmenes gestionados por el proyecto y los anónimos asociados. Los volúmenes declarados externos no se eliminan con `down`, tampoco al añadir `-v`. En el control utiliza `down` sin opciones de borrado y conserva el volumen de P7.
+
+Para demostrar el ciclo de vida, guarda el resultado de `sudo docker compose ps -q web` después de `up -d`. Ejecuta `stop`, consulta `ps -a`, ejecuta `start` y vuelve a obtener el ID: debe ser el mismo. Después ejecuta `down`, comprueba el volumen con `docker volume inspect`, ejecuta `up -d` y vuelve a obtener el ID: debe ser diferente. Recarga la web y comprueba el archivo para demostrar que los datos permanecen. Un nombre de servicio igual no demuestra que sea el mismo contenedor.
 
 Con varios servicios, `depends_on` puede ordenar el arranque, pero no garantiza por sí solo que una base de datos esté lista. Esa condición necesita una comprobación de salud y la dependencia correspondiente. Tampoco basta con pedir varias instancias de una base de datos para obtener replicación o reparto de carga correcto.
 
 Referencias: [Compose](https://docs.docker.com/compose/gettingstarted/), [campo version](https://docs.docker.com/reference/compose-file/version-and-name/), [orden de arranque](https://docs.docker.com/compose/how-tos/startup-order/) y [down](https://docs.docker.com/reference/cli/docker/compose/down/).
+
+Referencia para el montaje utilizado: [volúmenes y `external` en Compose](https://docs.docker.com/reference/compose-file/volumes/).
+
+## 9. Diagnóstico y preparación del control
+
+Diagnosticar consiste en elegir una comprobación, interpretar su salida y relacionarla con el fallo. Antes de cambiar nada, identifica desde qué sistema abres el navegador y qué contenedor o proyecto estás consultando.
+
+| Situación | Qué comprobar | Cómo interpretar el resultado |
+| --- | --- | --- |
+| La imagen existe, pero no hay web | `sudo docker ps -a` o `sudo docker compose ps -a` | Una imagen descargada no inicia un servidor. Si el contenedor está detenido, revisa sus registros antes de arrancarlo. |
+| El contenedor está en ejecución, pero la dirección no responde | `sudo docker port ud3-p7-web` o `sudo docker compose ps`, y la dirección del navegador | Comprueba el puerto publicado y abre Firefox dentro de Ubuntu. `127.0.0.1` en Windows no identifica a la VM. |
+| El contenedor termina al iniciarse | `sudo docker logs ud3-p7-web` o `sudo docker compose logs web` | Los mensajes del proceso ayudan a identificar un fallo de configuración; no basta con repetir `run`. |
+| El nombre ya está utilizado | `sudo docker ps -a` | Identifica el contenedor existente. `start` lo reutiliza; `run` intenta crear otro. No borres recursos ajenos. |
+| El puerto está ocupado | `sudo docker ps` y `sudo ss -ltnp` | Localiza quién escucha en ese puerto. Usa un puerto libre autorizado y adapta también la dirección del navegador. |
+| Compose no acepta el archivo | `sudo docker compose config` desde su carpeta | Revisa la línea señalada, el sangrado y las claves. Validar YAML no demuestra todavía que la web responda. |
+| Compose indica que no existe el volumen externo | `sudo docker volume inspect ud3_p7_webdatos` | Verifica el nombre y la VM utilizada. El control requiere el volumen conservado de la parte básica. |
+| La web muestra contenido anterior | `sudo docker exec ud3-p7-web cat /usr/share/nginx/html/index.html` o `sudo docker compose exec web cat /usr/share/nginx/html/index.html` | Distingue entre un archivo incorporado a una imagen y otro almacenado en un volumen. Revisa qué URL y qué montaje estás utilizando y recarga el navegador. |
+
+Si la comprobación muestra un puerto diferente del esperado, explica ambos extremos. Por ejemplo, para publicar en `8084` debes cambiar el puerto de Ubuntu en `ports` y visitar `http://127.0.0.1:8084`; el puerto de nginx dentro del contenedor sigue siendo `80`. En Compose aplica la configuración con `sudo docker compose up -d` y comprueba de nuevo `ps`. En un contenedor creado con `docker run`, reiniciarlo no cambia su publicación: habría que recrearlo con la configuración nueva, preservando los datos que necesites.
+
+Para comprobar el archivo incorporado a la imagen de ensayo utiliza `sudo docker exec ensayo-web cat /usr/share/nginx/html/index.html`. Para identificar el contenedor de P7 utiliza `sudo docker inspect ud3-p7-web --format '{{.Id}}'`. Compara resultados reales y guarda los ID como texto; no los deduzcas del nombre del contenedor.
+
+**Antes del control debes poder:** construir y probar una imagen propia; explicar `FROM`, `COPY`, la etiqueta y el contexto; validar y ejecutar `compose.yaml`; reutilizar el volumen externo; diferenciar detener de recrear; demostrar persistencia con ID y contenido; y justificar una comprobación de diagnóstico. Estos contenidos corresponden a los apartados 4–9 de esta teoría y a los ejemplos de P7. El profesor limitará las modificaciones y preguntas del control a lo trabajado previamente.
 
 ## Preparación y permisos en el aula
 
@@ -155,7 +223,7 @@ Solo se detienen o eliminan los recursos identificados del ejercicio. Las órden
 
 Realiza [P7 · Contenedores: una web y sus datos persistentes](practicas/p7-contenedores.md). La parte obligatoria dura **dos horas** e incluye comprobación del motor, `hello-world`, ciclo de vida, web, comparación del kernel y persistencia. Entrega un único `P7_Apellidos_Nombre.pdf` con capturas explicadas y resultados reales.
 
-La ampliación de Dockerfile y Compose constituye un único control práctico individual y presencial que sustituye al examen teórico de esta evaluación. Se realizará con el profesor presente, en el día y la franja horaria anunciados en Aules, después de trabajar estos contenidos en clase. Las prácticas habituales se valoran mediante sus entregas y el trabajo observado; el control tiene una rúbrica diferenciada y se documenta como anexo del mismo PDF, sin añadir otra entrega. Consulta las condiciones en P7. Las preguntas de vídeos se comentan en clase. En UD3 se mantienen nueve entregas: A1, A10 y P1–P7.
+El control práctico de Docker constituye una única prueba individual y presencial de **90 minutos**, con dos partes: crear una imagen con Dockerfile y desplegar y comprobar la persistencia con Compose. Sustituye al examen teórico de esta evaluación. Se realizará con el profesor presente, en el día y la franja horaria anunciados en Aules, después de trabajar estos contenidos en clase. Las prácticas habituales se valoran mediante sus entregas y el trabajo observado; el control tiene una rúbrica diferenciada y se documenta como anexo del mismo PDF, sin añadir otra entrega. Consulta las condiciones en P7. Las preguntas de vídeos se comentan en clase. En UD3 se mantienen nueve entregas: A1, A10 y P1–P7.
 
 **Comprueba que puedes explicar:** por qué `hello-world` termina; qué diferencia `run` de `start`; qué sistema aporta el kernel; dónde se guardan los datos; y por qué una web puede fallar aunque la imagen exista.
 

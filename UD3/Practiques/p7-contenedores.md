@@ -2,11 +2,11 @@
 
 [Antes de empezar: materiales y preparación](preparacion.md) · [Teoría 3.8 · Contenedores](../b12-contenedores.md)
 
-**Práctica guiada, individual y con entrega. Duración obligatoria: 120 minutos.** Trabaja en la máquina Ubuntu importada desde la OVA proporcionada por el docente, con Docker Engine preparado. El anfitrión físico puede ser Windows o Linux: todas las órdenes de esta ficha se ejecutan en la terminal del **Ubuntu invitado**, no en PowerShell del ordenador físico.
+**Práctica guiada, individual y con entrega. Duración de la práctica: 120 minutos. Control presencial: 90 minutos en otra sesión.** Trabaja en la máquina Ubuntu importada desde la OVA proporcionada por el docente, con Docker Engine preparado. El anfitrión físico puede ser Windows o Linux: todas las órdenes de esta ficha se ejecutan en la terminal del **Ubuntu invitado**, no en PowerShell del ordenador físico.
 
 **Objetivo:** comprobar Docker con `hello-world`, gestionar el ciclo de vida de los contenedores, publicar una web y comprobar que sus datos permanecen al eliminar y recrear su contenedor. Distinguirás imagen, contenedor, volumen y máquina virtual.
 
-**Organización orientativa de la parte básica:** entorno y hello-world (20 min), web y ciclo de vida (25 min), personalización y copia (25 min), persistencia (30 min) y diagnóstico/revisión del informe (20 min). La ampliación de Dockerfile y Compose constituye un control práctico presencial, en una sesión distinta convocada por el profesor.
+**Organización orientativa de la parte básica:** entorno y hello-world (20 min), web y ciclo de vida (25 min), personalización y copia (25 min), persistencia (30 min) y diagnóstico/revisión del informe (20 min). El control práctico presencial de Dockerfile y Compose se realizará en una sesión distinta convocada por el profesor.
 
 ## Antes de empezar: descarga e importa la OVA
 
@@ -206,25 +206,27 @@ Entrega **un único `P7_Apellidos_Nombre.pdf` en la tarea de Aules**, con una su
 
 **Antes de entregar:** revisa que las capturas sean legibles, que cada una tenga explicación y que aparezcan el digest y los dos identificadores como texto. No incluyas contraseñas. Las imágenes deben ir dentro del PDF; no subas capturas sueltas, VM, imágenes de Docker ni volúmenes.
 
-## Control práctico presencial · Ampliación de Dockerfile y Compose
+## Control práctico presencial · Docker
 
-En esta evaluación, la ampliación sustituye al examen teórico como **un único control práctico individual y presencial**. Las prácticas habituales se valoran mediante sus entregas y el trabajo observado en clase; no se añade otra práctica completa ni se realiza un control en cada práctica.
+En esta evaluación, esta actividad sustituye al examen teórico como **un único control práctico individual y presencial**, con dos partes: crear una imagen con Dockerfile y desplegar una web con Compose. Las prácticas habituales se valoran mediante sus entregas y el trabajo observado en clase; no se añade otra práctica completa ni se realiza un control en cada práctica.
 
 **Convocatoria:** el profesor anunciará en Aules el día, la hora de inicio y la hora de finalización. Todo el control se realizará durante esa franja, en el aula y con el profesor presente. No puede sustituirse por una entrega realizada en casa ni por capturas de una ejecución anterior.
 
-**Duración orientativa:** 60 minutos de ejecución (35 para Dockerfile y 25 para Compose), más el tiempo que se indique en la convocatoria para la comprobación individual. Antes del control se habrán trabajado Dockerfile y Compose en clase. El profesor comunicará con antelación los materiales de consulta permitidos y la ponderación del control en la evaluación.
+**Tiempo disponible: 90 minutos en total**, desde la hora de inicio hasta la hora de finalización anunciadas. Reparto orientativo: 35 minutos para la parte 1 (Dockerfile), 25 para la parte 2 (Compose) y 30 para comprobaciones, diagnóstico y preparación de evidencias. El profesor realizará las comprobaciones individuales a lo largo de la sesión, dentro de esos 90 minutos. Antes del control se habrán trabajado Dockerfile y Compose en clase. El profesor comunicará con antelación los materiales de consulta permitidos y la ponderación del control en la evaluación.
+
+**Qué debes preparar:** estudia la [teoría 3.8 · Contenedores](../b12-contenedores.md), especialmente los apartados 4–6 (ciclo de vida, puertos y persistencia), 7 (Dockerfile), 8 (Compose) y 9 (diagnóstico y preparación del control). En ellos se explican los conceptos, comandos y comprobaciones que se evaluarán. Practica las dos partes antes de la convocatoria; las modificaciones y preguntas del profesor se limitarán a esos contenidos.
 
 **Preparación:** trae la VM de P7 operativa, las imágenes descargadas y el volumen `ud3_p7_webdatos` con la página personalizada. El profesor comprobará el entorno antes de iniciar el tiempo de trabajo. Si aparece una incidencia del equipo o de la VM, avisa en el momento para que pueda observarla y facilitar una solución o un equipo alternativo.
 
-**Desarrollo y comprobación individual:** realiza los apartados A y B siguientes durante la sesión. El profesor indicará al inicio el texto personal que debe aparecer en la página. Durante el control comprobará en tu equipo que sabes ejecutar y explicar lo realizado, y te pedirá una modificación breve o una comprobación de diagnóstico sobre puertos, imágenes, contenedores o volúmenes. Se valorará la autonomía observada y la comprensión del resultado, además del funcionamiento.
+**Desarrollo y comprobación individual:** realiza las partes 1 y 2 siguientes durante la sesión. El profesor indicará al inicio el texto personal que debe aparecer en la página. Durante el control comprobará en tu equipo que sabes ejecutar y explicar lo realizado, y te pedirá una modificación breve o una comprobación de diagnóstico sobre puertos, imágenes, contenedores o volúmenes. Se valorará la autonomía observada y la comprensión del resultado, además del funcionamiento.
 
 **Evidencias y calificación:** incorpora las capturas y explicaciones del control como anexo al mismo `P7_Apellidos_Nombre.pdf`, identificando la fecha de la sesión. La entrega documenta el trabajo presencial y complementa la observación del profesor. La parte básica de P7 y el control tendrán calificaciones diferenciadas, con las rúbricas indicadas al final. Estas condiciones se comunicarán antes de la convocatoria y no se aplicarán retroactivamente a ampliaciones ya entregadas como opcionales.
 
-## Control · Apartado A · Construye tu propia imagen con Dockerfile
+## Parte 1 · Crear una imagen con Dockerfile
 
-**Primer apartado del control presencial, unos 35 minutos.** Utiliza el texto personal indicado por el profesor en lugar del texto de ejemplo. Guarda los archivos, comprueba el resultado y explica las decisiones que te solicite durante la sesión.
+**Primera parte del control presencial, unos 35 minutos.** Utiliza el texto personal indicado por el profesor en lugar del texto de ejemplo. Guarda los archivos, comprueba el resultado y explica las decisiones que te solicite durante la sesión.
 
-### A.1. Prepara los archivos
+### 1.1. Prepara los archivos
 
 En la terminal de Ubuntu, crea una carpeta de proyecto vacía. Si ya contiene un ejercicio anterior, consulta antes de sobrescribirlo. Ejecuta cada bloque completo:
 
@@ -243,7 +245,7 @@ EOF
 
 Comprueba los dos archivos con el editor de texto. `Dockerfile` lleva esa mayúscula y no tiene extensión. Aquí `COPY` incorpora la página a la imagen, mientras que en la parte básica modificabas los datos del volumen con `exec`.
 
-### A.2. Construye y prueba
+### 1.2. Construye y prueba
 
 ```bash
 sudo docker build -t ud3-p7-web:v1 .
@@ -254,7 +256,7 @@ sudo docker run -d --name ud3-p7-imagen -p 127.0.0.1:8082:80 ud3-p7-web:v1
 
 Abre `http://127.0.0.1:8082` en Firefox de Ubuntu. Comprueba que muestra la página del proyecto. No montamos el volumen de la parte básica en este contenedor, para que sus archivos no oculten la página incorporada a la imagen. Si el nombre o puerto están ocupados, identifica el recurso con el docente antes de continuar.
 
-**Capturas P7-A1 y P7-A2:** archivos fuente, construcción, imagen local y página. Explica `FROM`, `COPY`, la etiqueta `v1` y el punto como contexto de construcción. Cambiar después el archivo local no cambia por sí solo la imagen ya construida: habría que reconstruirla y recrear el contenedor para distribuir ese cambio.
+**Capturas P7-C1 y P7-C2:** archivos fuente, construcción, imagen local y página. Explica `FROM`, `COPY`, la etiqueta `v1` y el punto como contexto de construcción. Cambiar después el archivo local no cambia por sí solo la imagen ya construida: habría que reconstruirla y recrear el contenedor para distribuir ese cambio.
 
 Tras guardar las evidencias, cierra solo esta prueba:
 
@@ -263,11 +265,11 @@ sudo docker stop ud3-p7-imagen
 sudo docker rm ud3-p7-imagen
 ```
 
-## Control · Apartado B · Describe la web con Compose
+## Parte 2 · Desplegar y comprobar la persistencia con Compose
 
-**Segundo apartado del mismo control presencial, unos 25 minutos.** Requiere haber completado la parte básica, conservar el volumen `ud3_p7_webdatos` y disponer del plugin Compose preparado por el docente. Este apartado utiliza la imagen nginx y el volumen de la parte básica. No requiere cuenta en Docker Hub ni publicar imágenes.
+**Segunda parte del mismo control presencial, unos 25 minutos.** Requiere haber completado la parte básica, conservar el volumen `ud3_p7_webdatos` y disponer del plugin Compose preparado por el docente. Esta parte utiliza la imagen nginx y el volumen de la parte básica. No requiere cuenta en Docker Hub ni publicar imágenes.
 
-### B.1. Crea y valida la configuración
+### 2.1. Crea y valida la configuración
 
 Comprueba el plugin con `sudo docker compose version`. Si falta, utiliza el procedimiento preparado por el docente; no instales herramientas distintas al azar. En una carpeta vacía, crea el archivo:
 
@@ -275,7 +277,7 @@ Comprueba el plugin con `sudo docker compose version`. Si falta, utiliza el proc
 mkdir -p ~/ud3-p7-compose
 cd ~/ud3-p7-compose
 cat > compose.yaml <<'EOF'
-name: ud3-p7-ampliacion
+name: ud3-p7-control
 services:
   web:
     image: nginx:stable-alpine
@@ -294,7 +296,7 @@ sudo docker compose config
 
 Respeta los espacios de sangrado. El archivo no utiliza `version:`, campo obsoleto. `external: true` indica que el volumen ya existe y se administra fuera de este proyecto; `name` identifica el de la parte básica. Si no existe, vuelve a comprobar la práctica antes de continuar.
 
-### B.2. Arranca, detén y recrea
+### 2.2. Arranca, detén y recrea
 
 Ejecuta desde la carpeta que contiene `compose.yaml`:
 
@@ -324,9 +326,9 @@ sudo docker compose ps -q web
 
 El nuevo ID debe ser distinto y la página personalizada debe continuar al recargar Firefox. `down` elimina los contenedores y redes del proyecto por defecto; no equivale a `stop`. Este volumen es externo, por lo que Compose no lo elimina. No generalices ese resultado a todos los montajes o a órdenes que soliciten borrar volúmenes.
 
-**Capturas P7-B1 y P7-B2:** configuración validada, servicio, identificadores antes y después, volumen conservado y web. Explica qué partes de `docker run` has trasladado a YAML. Al finalizar usa `sudo docker compose down` desde esta carpeta para retirar solo el proyecto de ampliación y conservar el volumen de P7.
+**Capturas P7-C3 y P7-C4:** configuración validada, servicio, identificadores antes y después, volumen conservado y web. Explica qué partes de `docker run` has trasladado a YAML. Al finalizar usa `sudo docker compose down` desde esta carpeta para retirar solo el proyecto del control y conservar el volumen de P7.
 
-Los dos apartados forman un único control y se documentan en el anexo del mismo `P7_Apellidos_Nombre.pdf`. No realices limpiezas globales.
+Las dos partes forman un único control y se documentan en el anexo del mismo `P7_Apellidos_Nombre.pdf`. No realices limpiezas globales.
 
 ## Criterios de evaluación de la parte básica de P7 · Sobre 10
 
