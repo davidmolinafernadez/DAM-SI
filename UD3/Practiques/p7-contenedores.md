@@ -2,15 +2,25 @@
 
 [Antes de empezar: materiales y preparación](preparacion.md) · [Teoría 3.8 · Contenedores](../b12-contenedores.md)
 
-**Práctica guiada, individual y con entrega. Duración obligatoria: 120 minutos.** Trabaja en un clon de tu Ubuntu instalado, con Docker Engine preparado y probado por el docente. El anfitrión físico puede ser Windows o Linux: todas las órdenes de esta ficha se ejecutan en la terminal del **Ubuntu invitado**, no en PowerShell del ordenador físico.
+**Práctica guiada, individual y con entrega. Duración obligatoria: 120 minutos.** Trabaja en la máquina Ubuntu importada desde la OVA proporcionada por el docente, con Docker Engine preparado. El anfitrión físico puede ser Windows o Linux: todas las órdenes de esta ficha se ejecutan en la terminal del **Ubuntu invitado**, no en PowerShell del ordenador físico.
 
 **Objetivo:** comprobar Docker con `hello-world`, gestionar el ciclo de vida de los contenedores, publicar una web y comprobar que sus datos permanecen al eliminar y recrear su contenedor. Distinguirás imagen, contenedor, volumen y máquina virtual.
 
 **Organización orientativa:** entorno y hello-world (20 min), web y ciclo de vida (25 min), personalización y copia (25 min), persistencia (30 min) y diagnóstico/revisión del informe (20 min). Las ampliaciones de Dockerfile y Compose tienen tiempo adicional y no son obligatorias.
 
+## Antes de empezar: descarga e importa la OVA
+
+1. Descarga la OVA proporcionada por el profesor desde [Aules · Máquina Ubuntu con Docker](https://aules.edu.gva.es/fp/mod/url/view.php?id=12020252). Guarda el archivo `.ova` en la carpeta de materiales de la práctica y espera a que termine la descarga.
+2. Abre **VirtualBox** y selecciona **Archivo → Importar servicio virtualizado**.
+3. Selecciona el archivo `.ova` descargado, pulsa **Siguiente**, revisa la carpeta de destino y los recursos asignados y pulsa **Importar**. Comprueba que tienes espacio suficiente para la máquina importada.
+4. Cuando termine la importación, selecciona la nueva máquina Ubuntu y pulsa **Iniciar**.
+5. Inicia sesión con el **usuario y la contraseña facilitados por el profesor en Aules**, respetando las mayúsculas y minúsculas.
+
+La OVA incluye Ubuntu, Docker Engine y las imágenes `hello-world` y `nginx:stable-alpine`. Los contenedores y el volumen de la práctica los crearás tú siguiendo los pasos siguientes.
+
 ## 1. Identifica el entorno y comprueba el motor
 
-Abre el clon Ubuntu. El docente debe haber instalado Docker Engine mediante el [procedimiento oficial para Ubuntu](https://docs.docker.com/engine/install/ubuntu/) y preparado la conexión al registro o la imágenes necesarias (`hello-world` y `nginx:stable-alpine`). No necesitas Docker Desktop dentro de la VM. Si falta el motor, utiliza el clon preparado por el docente.
+Abre la máquina Ubuntu importada desde la OVA. El docente ha preparado Docker Engine mediante el [procedimiento oficial para Ubuntu](https://docs.docker.com/engine/install/ubuntu/) y las imágenes necesarias (`hello-world` y `nginx:stable-alpine`). No necesitas Docker Desktop dentro de la VM. Si falta el motor o alguna imagen, registra el mensaje y consulta al docente antes de continuar.
 
 Abre **Terminal** con **Ctrl + Alt + T**. Ejecuta una línea cada vez:
 
@@ -108,7 +118,7 @@ sudo docker cp ud3-p7-web:/usr/share/nginx/html/index.html ./p7-pagina-extraida.
 cat ./p7-pagina-extraida.html
 ```
 
-Esta copia queda fuera del contenedor, pero todavía dentro de Ubuntu. Guárdala junto a las evidencias fuera del clon si necesitas conservarla al restaurar o eliminar la VM. `docker cp` es una copia puntual: modificar uno de los archivos no sincroniza automáticamente el otro. Añade la comprobación a **P7-04b**.
+Esta copia queda fuera del contenedor, pero todavía dentro de Ubuntu. Guárdala junto a las evidencias fuera de la VM si necesitas conservarla al restaurar o eliminar la VM. `docker cp` es una copia puntual: modificar uno de los archivos no sincroniza automáticamente el otro. Añade la comprobación a **P7-04b**.
 
 ## 4. Elimina el contenedor y predice qué ocurrirá
 
@@ -163,7 +173,7 @@ Para retomarlo utiliza `sudo docker start ud3-p7-web`. No repitas `docker run` m
 
 ## Qué debes entregar
 
-Entrega **un único `P7_Apellidos_Nombre.pdf` en la tarea de Aules**, con una sucesión ordenada de capturas propias de los pasos 1–6 y una pequeña explicación de cada paso. Guarda las evidencias fuera del clon para conservarlas.
+Entrega **un único `P7_Apellidos_Nombre.pdf` en la tarea de Aules**, con una sucesión ordenada de capturas propias de los pasos 1–6 y una pequeña explicación de cada paso. Guarda las evidencias fuera de la VM para conservarlas.
 
 ### Estructura del informe
 
