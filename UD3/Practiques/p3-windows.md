@@ -1,4 +1,4 @@
-# P3. Windows 11 con instalación y licencia diferenciadas
+# P3. Windows con instalación y licencia diferenciadas
 
 [Antes de empezar: materiales, descargas y comprobaciones](preparacion.md).
 
@@ -17,9 +17,9 @@ Duración orientativa: 180 minutos. Necesitas una ISO oficial, una edición y de
 
 ## 1. Prepara el hardware de la VM
 
-En VirtualBox pulsa **Nueva**. Escribe `UD3-Windows-codigo`, selecciona la ISO y la plantilla Windows 11 de 64 bits. Marca **Omitir instalación desatendida** si aparece. Asigna **2 vCPU**, **4-6 GiB de RAM** según P1 y crea un **VDI dinámico de 80 GiB**. Antes de encender, comprueba que Ubuntu no esté consumiendo recursos que el presupuesto necesite.
+En VirtualBox pulsa **Nueva**. Escribe `UD3-Windows-codigo`, selecciona la ISO y la plantilla de Windows correspondiente a la versión que vas a instalar. Marca **Omitir instalación desatendida** si aparece. Asigna **2 vCPU**, **4-6 GiB de RAM** según P1 y crea un **VDI dinámico de 80 GiB**. Antes de encender, comprueba que Ubuntu no esté consumiendo recursos que el presupuesto necesite.
 
-Selecciona la VM → **Configuración → Sistema**. Revisa **EFI/UEFI**, **TPM virtual 2.0** y opciones de **Secure Boot/Arranque seguro** disponibles para tu versión. No basta elegir el nombre «Windows 11» si la configuración real no cumple. Si no encuentras esas opciones, anota versión y configuración y consulta la compatibilidad con el docente.
+Selecciona la VM → **Configuración → Sistema**. Revisa el firmware y, cuando lo requiera la versión elegida, **EFI/UEFI**, **TPM virtual** y **Secure Boot/Arranque seguro**. No basta elegir la plantilla de Windows si la configuración real no cumple sus requisitos. Si no encuentras esas opciones, anota versión y configuración y consulta la compatibilidad con el docente.
 
 ## 2. Abre el instalador y elige el destino
 
@@ -42,7 +42,7 @@ Pulsa **Windows + R** dentro de Windows invitado. Ejecuta por separado:
 
 - `winver`: identifica edición y versión.
 - `msinfo32`: en **Resumen del sistema**, consulta modo de firmware y estado observado de arranque seguro.
-- `tpm.msc`: identifica si el TPM se muestra disponible y su versión.
+- `tpm.msc`: identifica si el TPM se muestra disponible y su versión; si no se requiere ni está configurado, indícalo.
 - `diskmgmt.msc`: abre **Administración de discos**; observa la zona inferior para interpretar particiones pequeñas, sistema y recuperación.
 - `devmgmt.msc`: abre **Administrador de dispositivos** y busca iconos de advertencia.
 
@@ -54,7 +54,7 @@ Abre **Inicio → Configuración → Windows Update → Buscar actualizaciones**
 
 Si se requieren Guest Additions, en el menú de la VM abre **Dispositivos → Insertar imagen de CD de Guest Additions**. En el invitado abre **Explorador → Este equipo → unidad de CD** y utiliza el instalador correspondiente bajo el procedimiento del docente. Reinicia y comprueba si la resolución se adapta y si quedan dispositivos con incidencia.
 
-Aceptación: arranque independiente, archivo persistente, requisitos acreditados, particiones explicadas y actualizaciones comprobadas. Una activación pendiente se declara y se resuelve por el centro; no se presenta como evaluación oficial. Entrega una tabla de herramienta, dato real y conclusión. Analiza aparte una ficha ficticia con 2 GiB de RAM, sin TPM virtual y firmware heredado.
+Aceptación: arranque independiente, archivo persistente, requisitos acreditados, particiones explicadas y actualizaciones comprobadas. Una activación pendiente se declara y se resuelve por el centro; no se presenta como evaluación oficial. Entrega una tabla de herramienta, dato real y conclusión. Analiza aparte una ficha ficticia con 2 GiB de RAM, sin TPM virtual y firmware heredado, según los requisitos de la versión instalada.
 
 ## Qué debes entregar
 
@@ -90,7 +90,7 @@ Entrega **un único informe PDF**, llamado `P3_Apellidos_Nombre.pdf`, que docume
 | P3-09 | Windows Update antes y después, con reinicio si procede | Qué se instaló, qué solicitó reiniciar y estado posterior. |
 | P3-10 | Estado de activación e integración | Qué estado aparece, qué queda pendiente y resultado de Guest Additions si se realizó. Oculta claves e identificadores innecesarios. |
 
-**Incluye además:** tabla de herramienta, dato real, conclusión y captura; criterios de aceptación; análisis de la ficha ficticia con 2 GiB de RAM, sin TPM y firmware heredado. Distingue instalación completada y estado de licencia/activación.
+**Incluye además:** tabla de herramienta, dato real, conclusión y captura; criterios de aceptación; análisis de la ficha ficticia con 2 GiB de RAM, sin TPM y firmware heredado según los requisitos de la versión instalada. Distingue instalación completada y estado de licencia/activación.
 
 **Ejemplo de pie:** «P3-08. Administración de discos muestra las particiones creadas por el instalador en el disco virtual. Identifico [particiones observadas] y explico su función. No he inicializado ni modificado otros discos». Sustituye los corchetes por tus resultados.
 
@@ -101,12 +101,12 @@ Guarda las capturas en la carpeta de evidencias autorizada, fuera de la VM que p
 Revisa que el PDF incluya todos los pasos, que sus imágenes se lean y que cada una tenga explicación. **Sube el informe PDF a la tarea de la práctica en Aules; las capturas deben ir dentro del informe.** No subas capturas sueltas, ISO, VDI ni OVA. Las respuestas y tablas de esta práctica van en el mismo PDF y no generan otra entrega.
 <div class="video-card" markdown>
 
-## Vídeo explicativo · Preparación e instalación de Windows 11
+## Vídeo explicativo · Preparación e instalación de Windows
 
 V9: utiliza el fragmento inicial 0:00-5:15. En P3 usamos NAT y la edición/cuenta autorizadas; no copiamos puente ni credenciales del ejemplo.
 
 <div class="video-frame">
-<iframe src="https://mediateca.educa.madrid.org/video/uqaj115jamo3y6xb/fs" title="Preparación e instalación de Windows 11" loading="lazy" allowfullscreen></iframe>
+<iframe src="https://mediateca.educa.madrid.org/video/uqaj115jamo3y6xb/fs" title="Preparación e instalación de Windows" loading="lazy" allowfullscreen></iframe>
 </div>
 
 [Abrir el vídeo en su página original](https://mediateca.educa.madrid.org/video/uqaj115jamo3y6xb) · [Ficha y preguntas de visionado](../videos.md)

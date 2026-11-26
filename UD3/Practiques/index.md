@@ -8,7 +8,7 @@ El docente demuestra los pasos clave y acompaña el trabajo. El alumnado sigue l
 | --- | --- | --- |
 | 1 · Preparar el laboratorio | [P1 · Preparar el laboratorio](p1-laboratorio.md) | 3,5 h |
 | 2 · Instalar Ubuntu | [P2 · Ubuntu](p2-ubuntu.md) | 3 h |
-| 3 · Instalar Windows | [P3 · Windows 11](p3-windows.md) | 3 h |
+| 3 · Instalar Windows | [P3 · Windows](p3-windows.md) | 3 h |
 | 4 · Actualizar | [P4 · Actualizar y verificar](p4-actualizaciones.md) | 2 h |
 | 5 · Recuperar | [P5 · Instantáneas](p5-instantaneas.md) | 2 h |
 | 6 · Transferir | [P6 · Clonar, exportar e importar](p6-transferencia.md) | 2,5 h |
