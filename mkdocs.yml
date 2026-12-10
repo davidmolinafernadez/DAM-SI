@@ -135,14 +135,14 @@ nav:
       - P4 · Captura de tráfico: ud4/practicas/P4-captura.md
       - 4.3 · IPv4 y máscaras: ud4/03-ipv4-y-subnetting.md
       - "Actividad 4.3 · Leer direcciones IPv4": ud4/actividades/A3-ipv4-y-mascaras.md
+      - 4.4 · Subnetting y VLSM: ud4/05-subnetting-y-vlsm.md
+      - "Actividad 4.4 · Diseñar subredes iguales": ud4/actividades/A4-subredes-iguales.md
+      - "Actividad 4.5 · Repartir direcciones con VLSM": ud4/actividades/A5-vlsm.md
       - 4.5 · Configuración y diagnóstico: ud4/04-configuracion-y-diagnostico.md
       - "Actividad 4.6 + P2, P3 y P5 · Configurar y diagnosticar": ud4/actividades/A6-diagnostico-y-red-virtual.md
       - P2 · LAN estática: ud4/practicas/P2-lan-estatica.md
       - P3 · DHCP y DNS: ud4/practicas/P3-dhcp-dns.md
       - P5 · Incidencias: ud4/practicas/P5-incidencias.md
-      - 4.4 · Subnetting y VLSM: ud4/05-subnetting-y-vlsm.md
-      - "Actividad 4.4 · Diseñar subredes iguales": ud4/actividades/A4-subredes-iguales.md
-      - "Actividad 4.5 · Repartir direcciones con VLSM": ud4/actividades/A5-vlsm.md
       - 4.6 · Redes virtuales: ud4/06-preparar-redes-virtuales.md
       - "Actividad 4.7 + P6 · Redes virtuales y servicio web": ud4/actividades/A7-redes-virtuales.md
       - P6 · Laboratorio de redes virtuales: ud4/practicas/P6-redes-virtuales.md
