@@ -16,8 +16,8 @@ Cada bloque presenta la explicación desarrollada, un ejemplo razonado y un víd
 | 4.1 · Comunicación y equipos | [Medios, topologías y dispositivos](01-fundamentos-y-dispositivos.md) | [Actividad 4.1 + P1](actividades/A1-red-del-aula.md) |
 | 4.2 · Capas y protocolos | [OSI/TCP-IP, MAC, ARP, TCP, UDP, DNS y DHCP](02-modelos-y-protocolos.md) | [Actividad 4.2 + P4](actividades/A2-capas-y-recorrido.md) |
 | 4.3 · Direccionamiento | [IPv4, prefijo, máscara y rangos](03-ipv4-y-subnetting.md) | [Actividad 4.3](actividades/A3-ipv4-y-mascaras.md) |
-| 4.5 · Configuración | [Parámetros y diagnóstico por capas](04-configuracion-y-diagnostico.md) | [Actividad 4.6: empezar P2 y P3](actividades/A6-diagnostico-y-red-virtual.md) |
 | 4.4 · Diseño | [Subnetting y VLSM](05-subnetting-y-vlsm.md) | [Actividad 4.4](actividades/A4-subredes-iguales.md) y [4.5](actividades/A5-vlsm.md) |
+| 4.5 · Configuración | [Parámetros y diagnóstico por capas](04-configuracion-y-diagnostico.md) | [Actividad 4.6: empezar P2 y P3](actividades/A6-diagnostico-y-red-virtual.md) |
 | 4.6 · Redes virtuales | [Conectar el laboratorio](06-preparar-redes-virtuales.md) | Completar A6/P5 y realizar [A7 + P6](actividades/A7-redes-virtuales.md): modos de red y servicio web |
 
 P4 se realiza al leer capturas de referencia en el apartado 4.2 o se retoma después de practicar la configuración. Las actividades son de razonamiento y las prácticas, de ejecución y comprobación; las prácticas están integradas en la actividad asociada y se entregan juntas en el PDF de esa actividad, en una misma tarea de Aules.
